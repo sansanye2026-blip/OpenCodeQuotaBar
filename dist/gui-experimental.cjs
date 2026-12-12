@@ -2066,37 +2066,8 @@ const css = `/* The app owns the outer popover. All visual styling stays on this
 .sq-panel .sq-link:hover { text-decoration: underline; text-underline-offset: 3px }
 .sq-link svg, .sq-split svg:not(.sq-mark), .sq-wallet b svg { width: 12px; height: 12px }
 
-/* A small, self-contained sky lens. No video, image file, canvas, or per-frame JS. */
-.sq-orb {
-  width: 65px; height: 65px; position: relative; isolation: isolate; flex: none; border-radius: 50%;
-  box-shadow: 0 9px 17px -7px #008afe42, 0 2px 3px #1976dd1c;
-  background: radial-gradient(ellipse at 32% 7%, #fff 1%, #cff5ff 22%, #70d5ff 53%, #1378ff 83%, #3252c8);
-}
-.sq-orb>div { position:absolute; inset:0; border-radius:inherit; overflow:hidden; transform: translateZ(0) }
-.sq-orb i { display:block; position:absolute; inset:-24%; border-radius:47%; transform-origin: 54% 54% }
-.sq-orb i:first-child {
-  background:
-    radial-gradient(ellipse 59% 29% at 55% 59%, #1881ff 0%,#00b3ffdd 37%,transparent 79%),
-    radial-gradient(ellipse 45% 37% at 72% 48%,#098aff 7%,transparent 67%);
-  transform: rotate(-29deg);
-}
-.sq-orb i:nth-child(2) {
-  background:
-    radial-gradient(ellipse 44% 19% at 35% 63%,#ffffffeb 5%,#d9f7ff8a 39%,transparent 75%),
-    radial-gradient(ellipse 39% 30% at 71% 76%,#f9ffff 16%,#80dbff 63%,transparent 80%);
-  transform: rotate(-30deg);
-}
-.sq-orb i:last-child {
-  background:
-    radial-gradient(ellipse 41% 22% at 33% 43%,#ffffffc9 2%,#e2fcff88 30%,transparent 72%),
-    radial-gradient(ellipse 30% 19% at 66% 28%,#f7ffffd4 6%,transparent 86%);
-  transform: rotate(-18deg);
-}
-.sq-orb::after {
-  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  background:radial-gradient(ellipse at 36% 15%, #ffffffbc, transparent 24%), radial-gradient(circle at 48% 49%,transparent 57%,#dff7ff4d 66%,#fdffff99 71%);
-  box-shadow: inset 1px 1px 2px #fff9,inset 0 -2px 4px #026bea26, inset 0 -9px 11px -10px #0077ff96;
-}
+.sq-logo { width: 55px; height: 55px; margin-right: 4px; flex: none }
+.sq-logo svg { display: block; width: 100%; height: 100% }
 .sq-budget { padding: 3px 5px 6px; color: var(--accent); font-size: 11px }
 .sq-budget span { color: var(--dim) }
 .sq-budget.sq-warn { color: var(--warn) }
@@ -2232,20 +2203,16 @@ button[aria-label="API 额度条"] {
   .sq-plot { animation:sq-draw .45s var(--ease) calc(.03s * var(--i)) backwards }
   .sq-plot i, .sq-track i { transition:transform .42s var(--ease) }
   .sq-track i { animation:sq-fill .5s var(--ease) backwards }
-  .sq-orb { animation:sq-bloom .65s var(--ease) both }
-  .sq-orb i { animation:sq-cloud 8s ease-in-out infinite alternate }
-  .sq-orb i:nth-child(2) { animation-duration:6.8s; animation-delay:-2s; animation-direction:alternate-reverse }
-  .sq-orb i:last-child { animation-duration:10s; animation-delay:-3s }
-  .sq-orb>div { animation:sq-spin 2.5s linear infinite paused }
-  .sq-flow>div { animation-play-state:running }
+  .sq-logo { animation:sq-bloom .38s var(--ease) both }
+  .sq-logo.sq-flow svg path:last-child { animation:sq-sync .7s ease-in-out infinite alternate }
   .sq-spin svg { animation:sq-spin 1.25s linear infinite }
   .sq-table button.sq-entry:disabled { transition-delay:.12s }
 }
 @keyframes sq-appear { from { opacity:0; transform:translateY(6px) scale(.986) } }
 @keyframes sq-rise { from { opacity:.25; transform:translateY(4px) } }
 @keyframes sq-slide { from { opacity:.3; transform:translateX(var(--start)) } }
-@keyframes sq-bloom { from { opacity:0; transform:scale(.82) rotate(-18deg) } }
-@keyframes sq-cloud { from { rotate:-10deg; scale:1.02; translate:0 -2% } to { rotate:15deg; scale:1.14; translate:2% 4% } }
+@keyframes sq-bloom { from { opacity:0; transform:translateY(3px) scale(.94) } }
+@keyframes sq-sync { from { opacity:.5; transform:translate(-3px,-3px) } to { opacity:1; transform:translate(0) } }
 @keyframes sq-spin { to { rotate:360deg } }
 @keyframes sq-pick { 0% { transform:scale(.9) } 56% { transform:scale(1.1) } 100% { transform:scale(1) } }
 @keyframes sq-draw { from { transform:scaleY(.04) } }
@@ -2281,7 +2248,7 @@ button[aria-label="API 额度条"] {
   .sq-plot { height:30px }
   .sq-bars { margin-top:3px }
   .sq-panel .sq-list .sq-flex { padding-block:4px; min-height:27px }
-  .sq-orb { height:56px; width:56px }
+  .sq-logo { height:48px; width:48px }
   .sq-budget { padding-block:1px 3px }
   .sq-footer { margin-block:1px 5px }
   .sq-block { padding-block:8px }
@@ -2301,7 +2268,7 @@ button[aria-label="API 额度条"] {
   .sq-row small { font-size:10px }
   .sq-panel .sq-list span { gap:5px }
   .sq-split b { font-size:15px }
-  .sq-orb { width:53px; height:53px }
+  .sq-logo { width:44px; height:44px }
   .sq-panel .sq-split > button { padding-inline:7px }
 }
 @container sqsize (min-height: 486px) {
@@ -2310,10 +2277,12 @@ button[aria-label="API 额度条"] {
   .sq-home:not(:has(.sq-budget)) .sq-list .sq-flex { padding-block:7px }
 }
 `;
-var _tmpl$ = /* @__PURE__ */ web.template(`<svg width=16 height=16 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path>`), _tmpl$2 = /* @__PURE__ */ web.template(`<svg><path d="M12 6v6l3.4 2.2"fill=none stroke=#fff stroke-width=2 stroke-linecap=round></svg>`, false, true, false), _tmpl$3 = /* @__PURE__ */ web.template(`<svg><path fill=#fff d="M6 13h3v3H6zm5 0h3v3h-3z"></svg>`, false, true, false), _tmpl$4 = /* @__PURE__ */ web.template(`<svg><circle cx=17.5 cy=7.4 r=2.1 fill=#fff></svg>`, false, true, false), _tmpl$5 = /* @__PURE__ */ web.template(`<svg><path d="M22 12h-5a2.5 2.5 0 1 0 0 5h5"fill=#008b70></svg>`, false, true, false), _tmpl$6 = /* @__PURE__ */ web.template(`<svg><circle cx=17.7 cy=14.5 r=1 fill=white></svg>`, false, true, false), _tmpl$7 = /* @__PURE__ */ web.template(`<svg class=sq-mark width=19 height=19 viewBox="0 0 24 24"aria-hidden=true><path></path><path>`), _tmpl$8 = /* @__PURE__ */ web.template(`<div class=sq-trend><div class="sq-label sq-flex"><span></span><b></b></div><div class=sq-bars>`), _tmpl$9 = /* @__PURE__ */ web.template(`<button type=button class=sq-day><span class=sq-plot><i></i></span><span>`), _tmpl$0 = /* @__PURE__ */ web.template(`<div class=sq-budget><div class=sq-flex><span>项目预算 </span><b></b></div><div class=sq-track role=progressbar aria-label=项目预算使用率 aria-valuemin=0 aria-valuemax=100><i>`), _tmpl$1 = /* @__PURE__ */ web.template(`<section class=sq-panel aria-label=用量与账单><header class="sq-flex sq-header"><span class=sq-name><b></b></span><button type=button aria-label=刷新账单 title=刷新账单 class="sq-inline sq-refresh"></button></header><nav class=sq-tabs aria-label=费用视图><i aria-hidden=true>`), _tmpl$10 = /* @__PURE__ */ web.template(`<div class=sq-empty>`), _tmpl$11 = /* @__PURE__ */ web.template(`<div class="sq-view sq-home"><div class=sq-hero><div class=sq-total><div class=sq-figure><span class=sq-topline></span><strong class=sq-amount></strong><button type=button class="sq-link sq-count"></button></div><div aria-hidden=true class=sq-orb><div><i></i><i></i><i></i></div></div></div></div><div class=sq-split><button type=button><span>本对话 </span><b></b></button><button type=button><span>项目今日 </span><b></b></button></div><div class=sq-list><button type=button class="sq-flex sq-row"><span>最近入账 <small></small></span><b></b></button><div class="sq-flex sq-row"><span title=同一密钥在其他项目和客户端的消费也会计入>密钥累计</span><b></b></div><button type=button class="sq-flex sq-wallet"><span></span><b>`), _tmpl$12 = /* @__PURE__ */ web.template(`<button type=button class=sq-sort>`), _tmpl$13 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-dayfilter"><b></b><button type=button class=sq-link>清除日期 ×`), _tmpl$14 = /* @__PURE__ */ web.template(`<div class="sq-view sq-history"><div class=sq-filters></div><div class=sq-table>`), _tmpl$15 = /* @__PURE__ */ web.template(`<button type=button class=sq-remove>移除`), _tmpl$16 = /* @__PURE__ */ web.template(`<p>`), _tmpl$17 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>账户余额</span><b>`), _tmpl$18 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>密钥剩余</span><b>`), _tmpl$19 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>密钥上限</span><b>`), _tmpl$20 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>余额更新</span><span>`), _tmpl$21 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>账单更新</span><span>`), _tmpl$22 = /* @__PURE__ */ web.template(`<button type=button class="sq-link sq-action">账户设置 `), _tmpl$23 = /* @__PURE__ */ web.template(`<button type=button class="sq-link sq-action">`), _tmpl$24 = /* @__PURE__ */ web.template(`<button type=button class="sq-link sq-action">移除手动授权`), _tmpl$25 = /* @__PURE__ */ web.template(`<div class="sq-view sq-preferences"><div class=sq-block><h4>项目预算</h4><p>按本项目已确认的人民币支出计算。用到 85% 时提醒，超出后仍可调用。</p><form class="sq-flex sq-form"><label>¥<input type=text inputmode=decimal aria-label=项目预算金额 placeholder=输入金额></label><button type=submit class=sq-save>保存</button></form></div><div class="sq-block sq-flex"><span>精简额度条</span></div><div class=sq-block><h4></h4><p>`), _tmpl$26 = /* @__PURE__ */ web.template(`<div class=sq-content>`), _tmpl$27 = /* @__PURE__ */ web.template(`<span>/<!> 账单已核对`), _tmpl$28 = /* @__PURE__ */ web.template(`<footer class="sq-flex sq-footer"><span role=status><i>`), _tmpl$29 = /* @__PURE__ */ web.template(`<span>`), _tmpl$30 = /* @__PURE__ */ web.template(`<button type=button>`), _tmpl$31 = /* @__PURE__ */ web.template(`<div class=sq-empty>明细读取失败，请点右上角刷新`), _tmpl$32 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-pager"><button type=button aria-label=上一页 class=sq-inline></button><span>共 <!> 笔 <!> / </span><button type=button aria-label=下一页 class=sq-inline>`), _tmpl$33 = /* @__PURE__ */ web.template(`<div class=sq-page>`), _tmpl$34 = /* @__PURE__ */ web.template(`<div class=sq-extra><span>输入 </span><span>输出 </span><span>缓存读 </span><span>缓存写 </span><b> `), _tmpl$35 = /* @__PURE__ */ web.template(`<button type=button class=sq-entry><div class=sq-flex><span class=sq-model></span><b></b></div><div class="sq-flex sq-minor"><span></span><span> Tokens`), _tmpl$36 = /* @__PURE__ */ web.template(`<button type=button><span>`);
+const quotaIcon = '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 100 100">\n  <defs>\n    <linearGradient id="quota-blue" x1=".28" y1="0" x2=".65" y2="1">\n      <stop stop-color="#358AFF"/>\n      <stop offset="1" stop-color="#214AE6"/>\n    </linearGradient>\n  </defs>\n  <path fill="url(#quota-blue)" d="M50 0C65 0 73 0 79 1.6C89 4 96 11 98.4 21C100 27 100 35 100 50S100 73 98.4 79C96 89 89 96 79 98.4C73 100 65 100 50 100S27 100 21 98.4C11 96 4 89 1.6 79C0 73 0 65 0 50S0 27 1.6 21C4 11 11 4 21 1.6C27 0 35 0 50 0Z"/>\n  <path fill="#FFFFFF" d="M76.74 57.99A30.45 30.45 0 1 0 63.63 75.33L54.03 65.73A17.5 17.5 0 1 1 64.62 45.87Z"/>\n  <path fill="#86FFDE" d="M42.5 47H59L88.5 76.5H72Z"/>\n</svg>\n';
+const meterIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 11 80 80"><path fill="currentColor" d="M78.11 58.11A31.8 31.8 0 1 0 63.36 77.06L52.55 66.25A17.5 17.5 0 1 1 64.17 44.17ZM41 47H59L89 77H71Z"/></svg>\n';
+var _tmpl$ = /* @__PURE__ */ web.template(`<svg width=16 height=16 viewBox="0 0 24 24"fill=none stroke=currentColor stroke-width=1.7 stroke-linecap=round stroke-linejoin=round aria-hidden=true><path>`), _tmpl$2 = /* @__PURE__ */ web.template(`<svg><path d="M12 6v6l3.4 2.2"fill=none stroke=#fff stroke-width=2 stroke-linecap=round></svg>`, false, true, false), _tmpl$3 = /* @__PURE__ */ web.template(`<svg><path fill=#fff d="M6 13h3v3H6zm5 0h3v3h-3z"></svg>`, false, true, false), _tmpl$4 = /* @__PURE__ */ web.template(`<svg><circle cx=17.5 cy=7.4 r=2.1 fill=#fff></svg>`, false, true, false), _tmpl$5 = /* @__PURE__ */ web.template(`<svg><path d="M22 12h-5a2.5 2.5 0 1 0 0 5h5"fill=#008b70></svg>`, false, true, false), _tmpl$6 = /* @__PURE__ */ web.template(`<svg><circle cx=17.7 cy=14.5 r=1 fill=white></svg>`, false, true, false), _tmpl$7 = /* @__PURE__ */ web.template(`<svg class=sq-mark width=19 height=19 viewBox="0 0 24 24"aria-hidden=true><path></path><path>`), _tmpl$8 = /* @__PURE__ */ web.template(`<div class=sq-trend><div class="sq-label sq-flex"><span></span><b></b></div><div class=sq-bars>`), _tmpl$9 = /* @__PURE__ */ web.template(`<button type=button class=sq-day><span class=sq-plot><i></i></span><span>`), _tmpl$0 = /* @__PURE__ */ web.template(`<div class=sq-budget><div class=sq-flex><span>项目预算 </span><b></b></div><div class=sq-track role=progressbar aria-label=项目预算使用率 aria-valuemin=0 aria-valuemax=100><i>`), _tmpl$1 = /* @__PURE__ */ web.template(`<section class=sq-panel aria-label=用量与账单><header class="sq-flex sq-header"><span class=sq-name><b></b></span><button type=button aria-label=刷新账单 title=刷新账单 class="sq-inline sq-refresh"></button></header><nav class=sq-tabs aria-label=费用视图><i aria-hidden=true>`), _tmpl$10 = /* @__PURE__ */ web.template(`<div class=sq-empty>`), _tmpl$11 = /* @__PURE__ */ web.template(`<div class="sq-view sq-home"><div class=sq-hero><div class=sq-total><div class=sq-figure><span class=sq-topline></span><strong class=sq-amount></strong><button type=button class="sq-link sq-count"></button></div><div aria-hidden=true class=sq-logo></div></div></div><div class=sq-split><button type=button><span>本对话 </span><b></b></button><button type=button><span>项目今日 </span><b></b></button></div><div class=sq-list><button type=button class="sq-flex sq-row"><span>最近入账 <small></small></span><b></b></button><div class="sq-flex sq-row"><span title=同一密钥在其他项目和客户端的消费也会计入>密钥累计</span><b></b></div><button type=button class="sq-flex sq-wallet"><span></span><b>`), _tmpl$12 = /* @__PURE__ */ web.template(`<button type=button class=sq-sort>`), _tmpl$13 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-dayfilter"><b></b><button type=button class=sq-link>清除日期 ×`), _tmpl$14 = /* @__PURE__ */ web.template(`<div class="sq-view sq-history"><div class=sq-filters></div><div class=sq-table>`), _tmpl$15 = /* @__PURE__ */ web.template(`<button type=button class=sq-remove>移除`), _tmpl$16 = /* @__PURE__ */ web.template(`<p>`), _tmpl$17 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>账户余额</span><b>`), _tmpl$18 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>密钥剩余</span><b>`), _tmpl$19 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>密钥上限</span><b>`), _tmpl$20 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>余额更新</span><span>`), _tmpl$21 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-smallrow"><span>账单更新</span><span>`), _tmpl$22 = /* @__PURE__ */ web.template(`<button type=button class="sq-link sq-action">账户设置 `), _tmpl$23 = /* @__PURE__ */ web.template(`<button type=button class="sq-link sq-action">`), _tmpl$24 = /* @__PURE__ */ web.template(`<button type=button class="sq-link sq-action">移除手动授权`), _tmpl$25 = /* @__PURE__ */ web.template(`<div class="sq-view sq-preferences"><div class=sq-block><h4>项目预算</h4><p>按本项目已确认的人民币支出计算。用到 85% 时提醒，超出后仍可调用。</p><form class="sq-flex sq-form"><label>¥<input type=text inputmode=decimal aria-label=项目预算金额 placeholder=输入金额></label><button type=submit class=sq-save>保存</button></form></div><div class="sq-block sq-flex"><span>精简额度条</span></div><div class=sq-block><h4></h4><p>`), _tmpl$26 = /* @__PURE__ */ web.template(`<div class=sq-content>`), _tmpl$27 = /* @__PURE__ */ web.template(`<span>/<!> 账单已核对`), _tmpl$28 = /* @__PURE__ */ web.template(`<footer class="sq-flex sq-footer"><span role=status><i>`), _tmpl$29 = /* @__PURE__ */ web.template(`<span>`), _tmpl$30 = /* @__PURE__ */ web.template(`<button type=button>`), _tmpl$31 = /* @__PURE__ */ web.template(`<div class=sq-empty>明细读取失败，请点右上角刷新`), _tmpl$32 = /* @__PURE__ */ web.template(`<div class="sq-flex sq-pager"><button type=button aria-label=上一页 class=sq-inline></button><span>共 <!> 笔 <!> / </span><button type=button aria-label=下一页 class=sq-inline>`), _tmpl$33 = /* @__PURE__ */ web.template(`<div class=sq-page>`), _tmpl$34 = /* @__PURE__ */ web.template(`<div class=sq-extra><span>输入 </span><span>输出 </span><span>缓存读 </span><span>缓存写 </span><b> `), _tmpl$35 = /* @__PURE__ */ web.template(`<button type=button class=sq-entry><div class=sq-flex><span class=sq-model></span><b></b></div><div class="sq-flex sq-minor"><span></span><span> Tokens`), _tmpl$36 = /* @__PURE__ */ web.template(`<button type=button><span>`);
 const title = "API 额度条";
 const emblems = {
-  balance: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" opacity=".24" fill-rule="evenodd" d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 2a5 5 0 1 0 0 10A5 5 0 0 0 8 3"/><path fill="currentColor" d="M8 1a7 7 0 1 1-7 7h2a5 5 0 1 0 5-5z"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>'
+  balance: meterIcon.trim()
 };
 const shapes = {
   refresh: "M20 5v5h-5 M4 19v-5h5 M5.1 9a7.5 7.5 0 0 1 13.5-2L20 10 M4 14l1.4 3a7.5 7.5 0 0 0 13.5-2",
@@ -2811,6 +2780,7 @@ const gui = gui$1.Plugin.define({
                 web.insert(_el$40, web.createComponent(Icon, {
                   name: "right"
                 }), null);
+                _el$41.innerHTML = quotaIcon;
                 web.insert(_el$35, web.createComponent(Budget, {
                   get data() {
                     return record();

@@ -49,7 +49,7 @@ const [bundle] = output
 assert.deepEqual(bundle.imports, [])
 assert.deepEqual(bundle.dynamicImports, [])
 for (const id of Object.keys(bundle.modules)) {
-  if (id.startsWith(src + "/")) assert(["gui.tsx", "format.ts", "quota.css?raw", "usage.ts", "report.ts"]
+  if (id.startsWith(src + "/")) assert(["gui.tsx", "format.ts", "quota.css?raw", "meter.svg?raw", "quota.svg?raw", "usage.ts", "report.ts"]
     .includes(id.slice(src.length + 1)), "Unexpected plugin module " + id)
 }
 const code = bundle.code

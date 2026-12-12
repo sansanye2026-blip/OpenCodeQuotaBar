@@ -4,11 +4,12 @@ import { Meter, type Scope, type Snapshot } from "./contract"
 import { label, latest, money, stamp, syncStatus, total } from "./format"
 import { main } from "./main"
 import css from "./quota.css?raw"
+import quotaIcon from "./quota.svg?raw"
+import meterIcon from "./meter.svg?raw"
 
 const title = "API 额度条"
-const emblems = {
-  balance: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path fill="currentColor" opacity=".24" fill-rule="evenodd" d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 2a5 5 0 1 0 0 10A5 5 0 0 0 8 3"/><path fill="currentColor" d="M8 1a7 7 0 1 1-7 7h2a5 5 0 1 0 5-5z"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>',
-}
+// The composer uses a high-contrast, theme-aware cut of the Q at 14–16 px.
+const emblems = { balance: meterIcon.trim() }
 const shapes = {
   refresh: "M20 5v5h-5 M4 19v-5h5 M5.1 9a7.5 7.5 0 0 1 13.5-2L20 10 M4 14l1.4 3a7.5 7.5 0 0 0 13.5-2",
   overview: "M11 3a9 9 0 1 0 10 10H11V3Zm3 0v7h7a8 8 0 0 0-7-7Z",
@@ -331,9 +332,8 @@ export default Plugin.define({
                       {record().project.unknown ? record().project.unknown + " 笔待核对" : formatCount(record().project.calls) + " 笔调用"}
                       <Icon name="right" /></button>
                   </div>
-                  <div aria-hidden="true" class="sq-orb" classList={{ "sq-flow": syncing() }}>
-                    <div><i /><i /><i /></div>
-                  </div>
+                  <div aria-hidden="true" class="sq-logo" classList={{ "sq-flow": syncing() }}
+                    innerHTML={quotaIcon} />
                 </div>
                 <Budget data={record()} />
                 <Trend data={record()} select={date => selectDetails("project", date)} />

@@ -74,37 +74,8 @@
 .sq-panel .sq-link:hover { text-decoration: underline; text-underline-offset: 3px }
 .sq-link svg, .sq-split svg:not(.sq-mark), .sq-wallet b svg { width: 12px; height: 12px }
 
-/* A small, self-contained sky lens. No video, image file, canvas, or per-frame JS. */
-.sq-orb {
-  width: 65px; height: 65px; position: relative; isolation: isolate; flex: none; border-radius: 50%;
-  box-shadow: 0 9px 17px -7px #008afe42, 0 2px 3px #1976dd1c;
-  background: radial-gradient(ellipse at 32% 7%, #fff 1%, #cff5ff 22%, #70d5ff 53%, #1378ff 83%, #3252c8);
-}
-.sq-orb>div { position:absolute; inset:0; border-radius:inherit; overflow:hidden; transform: translateZ(0) }
-.sq-orb i { display:block; position:absolute; inset:-24%; border-radius:47%; transform-origin: 54% 54% }
-.sq-orb i:first-child {
-  background:
-    radial-gradient(ellipse 59% 29% at 55% 59%, #1881ff 0%,#00b3ffdd 37%,transparent 79%),
-    radial-gradient(ellipse 45% 37% at 72% 48%,#098aff 7%,transparent 67%);
-  transform: rotate(-29deg);
-}
-.sq-orb i:nth-child(2) {
-  background:
-    radial-gradient(ellipse 44% 19% at 35% 63%,#ffffffeb 5%,#d9f7ff8a 39%,transparent 75%),
-    radial-gradient(ellipse 39% 30% at 71% 76%,#f9ffff 16%,#80dbff 63%,transparent 80%);
-  transform: rotate(-30deg);
-}
-.sq-orb i:last-child {
-  background:
-    radial-gradient(ellipse 41% 22% at 33% 43%,#ffffffc9 2%,#e2fcff88 30%,transparent 72%),
-    radial-gradient(ellipse 30% 19% at 66% 28%,#f7ffffd4 6%,transparent 86%);
-  transform: rotate(-18deg);
-}
-.sq-orb::after {
-  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
-  background:radial-gradient(ellipse at 36% 15%, #ffffffbc, transparent 24%), radial-gradient(circle at 48% 49%,transparent 57%,#dff7ff4d 66%,#fdffff99 71%);
-  box-shadow: inset 1px 1px 2px #fff9,inset 0 -2px 4px #026bea26, inset 0 -9px 11px -10px #0077ff96;
-}
+.sq-logo { width: 55px; height: 55px; margin-right: 4px; flex: none }
+.sq-logo svg { display: block; width: 100%; height: 100% }
 .sq-budget { padding: 3px 5px 6px; color: var(--accent); font-size: 11px }
 .sq-budget span { color: var(--dim) }
 .sq-budget.sq-warn { color: var(--warn) }
@@ -240,20 +211,16 @@ button[aria-label="API 额度条"] {
   .sq-plot { animation:sq-draw .45s var(--ease) calc(.03s * var(--i)) backwards }
   .sq-plot i, .sq-track i { transition:transform .42s var(--ease) }
   .sq-track i { animation:sq-fill .5s var(--ease) backwards }
-  .sq-orb { animation:sq-bloom .65s var(--ease) both }
-  .sq-orb i { animation:sq-cloud 8s ease-in-out infinite alternate }
-  .sq-orb i:nth-child(2) { animation-duration:6.8s; animation-delay:-2s; animation-direction:alternate-reverse }
-  .sq-orb i:last-child { animation-duration:10s; animation-delay:-3s }
-  .sq-orb>div { animation:sq-spin 2.5s linear infinite paused }
-  .sq-flow>div { animation-play-state:running }
+  .sq-logo { animation:sq-bloom .38s var(--ease) both }
+  .sq-logo.sq-flow svg path:last-child { animation:sq-sync .7s ease-in-out infinite alternate }
   .sq-spin svg { animation:sq-spin 1.25s linear infinite }
   .sq-table button.sq-entry:disabled { transition-delay:.12s }
 }
 @keyframes sq-appear { from { opacity:0; transform:translateY(6px) scale(.986) } }
 @keyframes sq-rise { from { opacity:.25; transform:translateY(4px) } }
 @keyframes sq-slide { from { opacity:.3; transform:translateX(var(--start)) } }
-@keyframes sq-bloom { from { opacity:0; transform:scale(.82) rotate(-18deg) } }
-@keyframes sq-cloud { from { rotate:-10deg; scale:1.02; translate:0 -2% } to { rotate:15deg; scale:1.14; translate:2% 4% } }
+@keyframes sq-bloom { from { opacity:0; transform:translateY(3px) scale(.94) } }
+@keyframes sq-sync { from { opacity:.5; transform:translate(-3px,-3px) } to { opacity:1; transform:translate(0) } }
 @keyframes sq-spin { to { rotate:360deg } }
 @keyframes sq-pick { 0% { transform:scale(.9) } 56% { transform:scale(1.1) } 100% { transform:scale(1) } }
 @keyframes sq-draw { from { transform:scaleY(.04) } }
@@ -289,7 +256,7 @@ button[aria-label="API 额度条"] {
   .sq-plot { height:30px }
   .sq-bars { margin-top:3px }
   .sq-panel .sq-list .sq-flex { padding-block:4px; min-height:27px }
-  .sq-orb { height:56px; width:56px }
+  .sq-logo { height:48px; width:48px }
   .sq-budget { padding-block:1px 3px }
   .sq-footer { margin-block:1px 5px }
   .sq-block { padding-block:8px }
@@ -309,7 +276,7 @@ button[aria-label="API 额度条"] {
   .sq-row small { font-size:10px }
   .sq-panel .sq-list span { gap:5px }
   .sq-split b { font-size:15px }
-  .sq-orb { width:53px; height:53px }
+  .sq-logo { width:44px; height:44px }
   .sq-panel .sq-split > button { padding-inline:7px }
 }
 @container sqsize (min-height: 486px) {

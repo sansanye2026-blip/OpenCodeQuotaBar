@@ -2,6 +2,8 @@
 
 <img src="docs/images/01-hero-showcase.png" alt="OpenCode 额度条在输入框上方显示钱包余额、项目累计和最近一次调用费用，点击可展开费用面板" width="100%">
 
+<img src="src/quota.svg" width="58" height="58" alt="">
+
 # OpenCode 额度条
 
 **账户还剩多少？这个项目花了多少？刚才那次调用多少钱？在输入框上方看一行就够了。**

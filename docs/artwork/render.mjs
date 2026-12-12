@@ -27,7 +27,7 @@ try {
     await app.selectOption("select",name)
     await app.waitForTimeout(110)
   }
-  const data = {}
+  const data = {icon: await part(".demo-brand i svg")}
   data.overview = await part(".sq-panel:has(.sq-amount)")
   data.meter = await part("#meter")
   data.spent = await txt(".sq-amount")
@@ -56,9 +56,10 @@ try {
   await scene("review")
   data.mixed = await part(".sq-figure")
   await app.close()
+  let copy = 0
   const template = (await read("boards.html")).replace(/\{\{(\w+)\}\}/g, (_, key)=>{
     assert(data[key]!==undefined,key)
-    return data[key]
+    return key === "overview" ? data[key].replaceAll("quota-blue", "board-blue-" + copy++) : data[key]
   })
   const page = await ctx.newPage()
   await page.setContent('<!doctype html><html lang="zh-CN"><meta charset="utf-8"><style>'+

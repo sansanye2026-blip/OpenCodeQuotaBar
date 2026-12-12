@@ -32,11 +32,8 @@ body { margin:0 }
 .demo-head { padding:0 clamp(15px,3.6vw,64px); height:68px; gap:13px; flex:none; position:relative; z-index:1 }
 .demo-brand { font-weight:630; font-size:18px; letter-spacing:-.45px; line-height:1; white-space:nowrap }
 .demo-brand span { font-size:16px; font-weight:520 }
-.demo-brand i {
-  width:23px; height:23px; margin-right:2px; border-radius:50%;
-  background:linear-gradient(149deg,#fff 15%,#b6eaff 32%,#4dc2fe 46%,#158dff 56%,#a9ecff 71%,#4289f4 95%);
-  box-shadow:inset 1px 1px 2px #fff7,0 2px 6px #047aea41;
-}
+.demo-brand i { display:flex; flex:none; width:26px; height:26px; margin-right:2px }
+.demo-brand i svg { width:100%; height:100% }
 .demo-badge { font-size:11.5px; color:var(--muted); padding:1px 0 1px 12px; border-left:1px solid var(--line); white-space:nowrap }
 .demo-actions { margin-left:auto }
 .demo-theme,.demo-scenario,.demo-prompt,#meter {

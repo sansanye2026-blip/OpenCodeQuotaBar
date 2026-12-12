@@ -21,6 +21,10 @@
 
 [下载和体验](https://github.com/sansanye2026-blip/OpenCodeQuotaBar/releases/latest)
 
+## 图标
+
+[彩色图标](../src/quota.svg) 用于产品页、项目概览、主视觉和离线演示。[单色图标](../src/meter.svg) 为 14 至 16 像素的聊天框入口加宽了笔画和留白，颜色跟随当前主题与预算提醒。两者均为矢量原稿。
+
 ## 如何重做宣传图
 
 画板在 [artwork/boards.html](artwork/boards.html)，排版在 [artwork/boards.css](artwork/boards.css)。[导出脚本](artwork/render.mjs) 在离线环境加载模拟账单，点击真实组件，提取概览、明细与预算状态。外层聊天窗口为示意，数据来自 [fixtures.ts](../demo/fixtures.ts)，不会读取个人配置或数据库。

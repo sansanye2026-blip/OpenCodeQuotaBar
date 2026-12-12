@@ -12,7 +12,7 @@ install -m 644 "$source_file" "$stage/gui-experimental.cjs"
 cat > "$stage/package.json" <<'MANIFEST'
 {
   "name": "sansanye-quota-bar",
-  "version": "2.1.0",
+  "version": "2.1.1",
   "type": "module",
   "exports": { "./gui-experimental": "./dist/gui-experimental.cjs" }
 }
@@ -20,4 +20,4 @@ MANIFEST
 mv -f "$stage/gui-experimental.cjs" "$target/dist/gui-experimental.cjs"
 mv -f "$stage/package.json" "$target/package.json"
 cmp "$source_file" "$target/dist/gui-experimental.cjs"
-print 'OpenCode 额度条 2.1 已安装。进入本地对话，点击输入框上方的费用即可查看明细。'
+print 'OpenCode 额度条 2.1.1 已安装。进入本地对话，点击输入框上方的费用即可查看明细。'

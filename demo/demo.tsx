@@ -1,6 +1,7 @@
 import { createEffect, createMemo, createSignal, For, onCleanup, Show, untrack, type JSX } from "solid-js"
 import { render } from "solid-js/web"
 import plugin from "../src/gui.tsx"
+import logo from "../src/quota.svg?raw"
 import { sample, scenes, scopeFor, type Scene, type Query } from "./fixtures.ts"
 
 function Switch(props: { label: string; checked: boolean; onChange: (value: boolean) => void }) {
@@ -137,7 +138,7 @@ function Demo() {
       </svg>
     </div>
     <header class="demo-head">
-      <span class="demo-brand"><i aria-hidden="true"/> OpenCode <span>额度条</span></span>
+      <span class="demo-brand"><i aria-hidden="true" innerHTML={logo.replaceAll("quota-blue", "demo-blue")} /> OpenCode <span>额度条</span></span>
       <span class="demo-badge">演示数据</span>
       <div class="demo-actions">
         <label class="demo-scenario">
