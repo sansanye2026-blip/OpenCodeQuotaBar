@@ -1,0 +1,93 @@
+<!-- All amounts, records and charts come from the offline demo. The surrounding workspace is illustrative. -->
+<article class="board" id="01-hero-showcase">
+  <header class="brand">
+    <div class="tile"><div><i></i><i></i><i></i><i></i></div></div>
+    <div><h1>OpenCode 额度条</h1><p>在聊天框里看余额、项目支出和每次 API 调用的费用</p></div>
+    <aside class="badges"><span>macOS 桌面端</span><span>api.foo 账单</span><span>项目预算</span></aside>
+  </header>
+  <div class="stage">
+    <div class="window">
+      <aside class="side">
+        <div class="lights"><i></i><i></i><i></i></div>
+        <div class="new"><span>＋</span> 新建会话</div>
+        <div class="folder"><svg width="18" height="18" viewBox="0 0 24 24"><path fill="#56aafa" d="M2 6a2 2 0 0 1 2-2h6l3 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/><rect fill="#86cfff" x="2" y="8" width="20" height="12" rx="2"/></svg>光影手记</div>
+        <div class="thread active">作品集筛选<span>刚刚</span></div>
+        <div class="thread">深色主题适配<span>昨天</span></div>
+        <div class="thread">图片懒加载<span>周三</span></div>
+        <div class="thread">首页排版<span>周一</span></div>
+        <div class="footlink"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2.6" fill="#f5f5f6"/><circle cx="15" cy="17" r="2.6" fill="#f5f5f6"/></svg>设置</div>
+      </aside>
+      <div class="chat">
+        <div class="bar"><b>OpenCode</b><span>/</span>作品集筛选<span class="dots">•••</span></div>
+        <div class="question">给作品集加一个按年份筛选的功能。</div>
+        <div class="reply">已加好年份筛选，切换年份时会保留当前分类。</div>
+        <div class="changes"><div><i>TS</i>Gallery.tsx<b>+24</b><em>−6</em></div><div><i>＃</i>gallery.css<b>+12</b><em>−2</em></div></div>
+        <div class="ok"><svg width="15" height="15" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#20ae7f"/><path d="m5.6 10 3 3.1 5.8-6.2" fill="none" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg> 4 项测试通过</div>
+        <div class="composer">
+          <div class="callout">{{meter}}<span>点击展开</span>
+            <svg class="pointer" width="24" height="27" viewBox="0 0 25 28"><path d="M3 2 5 23l5-5 4 8 4-2-4-8 8-1z" fill="#17191f" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="prompt">继续修改，或输入新的任务…<div><b>＋</b>Build <span>⌄</span><span>Claude Sonnet 4.5</span><i>↑</i></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="floating">{{overview}}</div>
+  </div>
+  <div class="caption">OpenCode Desktop　·　界面示意，金额为演示数据</div>
+</article>
+
+<article class="board" id="02-light-and-dark">
+  <header class="intro"><div>LIGHT &amp; DARK</div><h2>从项目总额，到每一笔调用</h2><p>额度条跟随 OpenCode 的深浅外观。打开概览看项目进度，切到明细查每次调用的模型和费用。</p></header>
+  <div class="twins">
+    <section class="daytime">
+      <div class="subhead"><h3>项目概览</h3><span><svg viewBox="0 0 24 24" stroke="#ee9307" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4.6" fill="#ffb722"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></svg>浅色模式</span></div>
+      <div class="floating">{{overview}}</div>
+    </section>
+    <section class="night">
+      <div class="subhead"><h3>调用明细</h3><span><svg viewBox="0 0 24 24" fill="#b7c9ff"><path d="M11 2a10 10 0 1 0 11 12A10 10 0 0 1 11 2"/></svg>深色模式</span></div>
+      <div class="floating">{{details}}</div>
+    </section>
+  </div>
+  <div class="caption">OpenCode 额度条　·　演示数据</div>
+</article>
+
+<article class="board" id="03-four-interactions">
+  <header class="intro"><div>USAGE &amp; HISTORY</div><h2>这笔钱花在哪儿了？</h2></header>
+  <div class="grid">
+    <section><div class="subhead"><h3>哪天花得多？</h3><span>近 7 天</span></div>
+      <p class="explain">悬停看单日金额，点柱子就能查当天的调用。</p>
+      <div class="example sq-panel chart">{{selected}}<svg class="pointer" width="23" height="26" viewBox="0 0 25 28"><path d="M3 2 5 23l5-5 4 8 4-2-4-8 8-1z" fill="#17191f" stroke="white" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </section>
+    <section><div class="subhead"><h3>这次对话花了多少？</h3><span>切换范围</span></div>
+      <p class="explain">点「本对话」看会话明细，点「项目今日」看今天的支出。</p>
+      <div class="example sq-panel range">{{split}}</div>
+    </section>
+    <section><div class="subhead"><h3>哪次调用最贵？</h3><span>按费用排序</span></div>
+      <p class="explain">从高到低排序，展开一笔查看输入、输出和缓存读写。</p>
+      <div class="example sq-panel breakdown">{{entry}}</div>
+    </section>
+    <section><div class="subhead"><h3>账单还没对上？</h3><span>待核对</span></div>
+      <p class="explain">人民币和美元分别显示，暂时无法匹配的调用单独列出。</p>
+      <div class="example sq-panel review">{{mixed}}<i>¥</i><i>$</i></div>
+    </section>
+  </div>
+  <div class="caption">OpenCode 额度条　·　不同场景的演示数据</div>
+</article>
+
+<article class="board" id="04-budget-and-privacy">
+  <header class="intro"><div>BUDGET &amp; PRIVACY</div><h2>预算快用完时，提前提醒你</h2><p>按项目设置人民币预算。已确认支出达到预算的 85% 时变色，达到上限后，聊天框里的额度条也会提示。</p></header>
+  <section class="limits">
+    <div class="subhead"><h3>同一个项目，三种预算设置</h3><strong>项目累计 <b>{{spent}}</b></strong></div>
+    <div class="thresholds">
+      <div class="sq-panel sample"><strong>预算内</strong><b>{{regularPct}}<small>%</small></b>{{regular}}</div>
+      <div class="sq-panel sample"><strong>接近上限</strong><b>{{warningPct}}<small>%</small></b>{{warning}}</div>
+      <div class="sq-panel sample"><strong>预算已达</strong><b>{{overPct}}<small>%</small></b>{{over}}</div>
+    </div>
+  </section>
+  <div class="privacy">
+    <div><svg viewBox="0 0 24 24"><path d="M5 17h14l-1.5-2.4V10a5.5 5.5 0 0 0-11 0v4.6zM10 20q2 2 4 0M12 3v1"/></svg><h3>超出预算仍可调用</h3><p>预算只用于提醒，不会自动停止扣费。你可以随时调整或移除预算。</p></div>
+    <div><svg viewBox="0 0 24 24"><path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6m-6 4h4"/></svg><h3>只读查询服务商账单</h3><p>余额和人民币扣款从 api.foo 查询，能查看的范围取决于账户授权。</p></div>
+    <div><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></svg><h3>项目归属在本机核对</h3><p>额度条查询费用时，不发送聊天正文、项目路径或预算设置。</p></div>
+  </div>
+  <div class="caption">OpenCode 额度条　·　演示数据，比例取整</div>
+</article>
